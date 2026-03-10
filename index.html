@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jumia Electronics — Africa's Tech Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+
+    <header class="site-header">
+        <div class="header-top">
+            🌍 Free delivery on orders over KES 2,000 &nbsp;|&nbsp; 15-day easy returns &nbsp;|&nbsp; Pay on delivery available
+        </div>
+        <div class="header-main">
+            <div class="logo" onclick="showPage('home')">jum<em>ia</em></div>
+            <div class="search-wrap">
+                <input type="text" id="searchInput" placeholder="Search electronics, phones, laptops..." />
+                <select id="searchCat">
+          <option>All Electronics</option>
+          <option>Phones & Tablets</option>
+          <option>Laptops</option>
+          <option>TVs & Audio</option>
+          <option>Gaming</option>
+          <option>Cameras</option>
+          <option>Accessories</option>
+        </select>
+                <button class="search-btn" onclick="showPage('products')">🔍</button>
+            </div>
+            <div class="hdr-actions">
+                <button class="hdr-btn" onclick="showPage('home')"><span class="ico">🏠</span><span>Home</span></button>
+                <button class="hdr-btn" onclick="showPage('cart')">
+          <span class="ico">🛒</span><span>Cart</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+                <button class="hdr-btn" onclick="alert('Login feature coming soon!')"><span class="ico">👤</span><span>Account</span></button>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <div class="nav-inner">
+                <a class="nav-link active" onclick="showPage('home')">🏠 Home</a>
+                <a class="nav-link" onclick="filterProducts('Phones & Tablets')">📱 Phones & Tablets</a>
+                <a class="nav-link" onclick="filterProducts('Laptops')">💻 Laptops</a>
+                <a class="nav-link" onclick="filterProducts('TVs & Audio')">📺 TVs & Audio</a>
+                <a class="nav-link" onclick="filterProducts('Gaming')">🎮 Gaming</a>
+                <a class="nav-link" onclick="filterProducts('Cameras')">📷 Cameras</a>
+                <a class="nav-link" onclick="filterProducts('Accessories')">🎧 Accessories</a>
+                <a class="nav-link" onclick="filterProducts('Smart Home')">🏡 Smart Home</a>
+                <a class="nav-link flash-link" onclick="showPage('products')">🔥 Flash Sale</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ====== PAGE: HOME ====== -->
+    <div id="page-home" class="page active">
+
+        <!-- HERO SECTION -->
+        <div class="hero-wrap">
+            <!-- Sidebar Categories -->
+            <div class="side-cats">
+                <div class="side-cats-head">☰ All Categories</div>
+                <div class="scat" onclick="filterProducts('Phones & Tablets')"><span class="si">📱</span> Phones & Tablets</div>
+                <div class="scat" onclick="filterProducts('Laptops')"><span class="si">💻</span> Laptops & Computers</div>
+                <div class="scat" onclick="filterProducts('TVs & Audio')"><span class="si">📺</span> TVs & Audio</div>
+                <div class="scat" onclick="filterProducts('Gaming')"><span class="si">🎮</span> Gaming</div>
+                <div class="scat" onclick="filterProducts('Cameras')"><span class="si">📷</span> Cameras</div>
+                <div class="scat" onclick="filterProducts('Accessories')"><span class="si">🎧</span> Accessories</div>
+                <div class="scat" onclick="filterProducts('Smart Home')"><span class="si">🏡</span> Smart Home</div>
+                <div class="scat" onclick="filterProducts('Wearables')"><span class="si">⌚</span> Wearables</div>
+                <div class="scat" onclick="filterProducts('Power & Solar')"><span class="si">🔋</span> Power & Solar</div>
+            </div>
+
+            <!-- Hero Slider -->
+            <div class="hero-slider">
+                <div class="slide s1 active">
+                    <div class="slide-txt">
+                        <span class="stag">🔥 Mega Sale</span>
+                        <div class="stitle">iPhone 15 Pro Max<br>Series</div>
+                        <div class="ssub">Up to 40% off — Limited time offer</div>
+                        <button class="sbtn" onclick="openDetail(0)">Shop Now →</button>
+                    </div>
+                    <div class="slide-img">📱</div>
+                    <div class="slider-ctrl">
+                        <div class="sdot active" onclick="goSlide(0)"></div>
+                        <div class="sdot" onclick="goSlide(1)"></div>
+                        <div class="sdot" onclick="goSlide(2)"></div>
+                    </div>
+                </div>
+                <div class="slide s2">
+                    <div class="slide-txt">
+                        <span class="stag">✨ New Arrivals</span>
+                        <div class="stitle">MacBook Pro<br>M3 Chip</div>
+                        <div class="ssub">Next-gen performance for creators</div>
+                        <button class="sbtn" onclick="openDetail(1)">Explore →</button>
+                    </div>
+                    <div class="slide-img">💻</div>
+                    <div class="slider-ctrl">
+                        <div class="sdot" onclick="goSlide(0)"></div>
+                        <div class="sdot active" onclick="goSlide(1)"></div>
+                        <div class="sdot" onclick="goSlide(2)"></div>
+                    </div>
+                </div>
+                <div class="slide s3">
+                    <div class="slide-txt">
+                        <span class="stag">🎮 Gaming Week</span>
+                        <div class="stitle">PlayStation 5<br>Bundle Deal</div>
+                        <div class="ssub">PS5 + 2 controllers + 3 games</div>
+                        <button class="sbtn" onclick="openDetail(8)">Get Deal →</button>
+                    </div>
+                    <div class="slide-img">🎮</div>
+                    <div class="slider-ctrl">
+                        <div class="sdot" onclick="goSlide(0)"></div>
+                        <div class="sdot" onclick="goSlide(1)"></div>
+                        <div class="sdot active" onclick="goSlide(2)"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORY PILLS -->
+        <div class="section">
+            <div class="sec-head">
+                <div class="sec-title">Shop by Category</div>
+            </div>
+            <div class="cat-pills">
+                <div class="cat-pill" onclick="filterProducts('Phones & Tablets')"><span class="ce">📱</span>
+                    <div class="cn">Phones</div>
+                </div>
+                <div class="cat-pill" onclick="filterProducts('Laptops')"><span class="ce">💻</span>
+                    <div class="cn">Laptops</div>
+                </div>
+                <div class="cat-pill" onclick="filterProducts('TVs & Audio')"><span class="ce">📺</span>
+                    <div class="cn">TVs</div>
+                </div>
+                <div class="cat-pill" onclick="filterProducts('Gaming')"><span class="ce">🎮</span>
+                    <div class="cn">Gaming</div>
+                </div>
+                <div class="cat-pill" onclick="filterProducts('Cameras')"><span class="ce">📷</span>
+                    <div class="cn">Cameras</div>
+                </div>
+                <div class="cat-pill" onclick="filterProducts('Accessories')"><span class="ce">🎧</span>
+                    <div class="cn">Audio</div>
+                </div>
+                <div class="cat-pill" onclick="filterProducts('Wearables')"><span class="ce">⌚</span>
+                    <div class="cn">Wearables</div>
+                </div>
+                <div class="cat-pill" onclick="filterProducts('Smart Home')"><span class="ce">🏡</span>
+                    <div class="cn">Smart Home</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FLASH SALE -->
+        <div class="section">
+            <div class="flash-bar">
+                <span class="flash-title">⚡ Flash Sale</span>
+                <div class="countdown">
+                    <span class="ends-label">Ends in:</span>
+                    <div class="cblock" id="ch">04</div><span class="csep">:</span>
+                    <div class="cblock" id="cm">27</div><span class="csep">:</span>
+                    <div class="cblock" id="cs">59</div>
+                </div>
+                <span onclick="showPage('products')" class="see-all flash-see-all">See all deals →</span>
+            </div>
+            <div class="flash-grid" id="flashGrid"></div>
+        </div>
+
+        <!-- PROMO BANNERS -->
+        <div class="section">
+            <div class="promos">
+                <div class="promo pb1">
+                    <div class="promo-txt">
+                        <h3>Free Delivery</h3>
+                        <p>On all orders over KES 2,000</p><button class="promo-cta" onclick="showPage('products')">Shop Now</button></div>
+                    <div class="promo-ico">🚚</div>
+                </div>
+                <div class="promo pb2">
+                    <div class="promo-txt">
+                        <h3>Official Stores</h3>
+                        <p>100% genuine & verified products</p><button class="promo-cta" onclick="showPage('products')">Explore</button></div>
+                    <div class="promo-ico">✅</div>
+                </div>
+                <div class="promo pb3">
+                    <div class="promo-txt">
+                        <h3>Easy Returns</h3>
+                        <p>15-day hassle-free return policy</p><button class="promo-cta" onclick="alert('Return policy page coming soon')">Learn More</button></div>
+                    <div class="promo-ico">🔄</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOP PICKS -->
+        <div class="section">
+            <div class="sec-head">
+                <div class="sec-title">Top Picks for You</div>
+                <span class="see-all" onclick="showPage('products')">View all →</span>
+            </div>
+            <div class="products-grid" id="topPicksGrid"></div>
+        </div>
+
+        <!-- BRAND STORES -->
+        <div class="section">
+            <div class="sec-head">
+                <div class="sec-title">Official Brand Stores</div>
+            </div>
+            <div class="brands-row" id="brandsRow"></div>
+        </div>
+
+    </div>
+    <!-- end page-home -->
+
+
+    <!-- ====== PAGE: PRODUCTS ====== -->
+    <div id="page-products" class="page">
+        <div class="page-hero">
+            <div class="page-hero-inner">
+                <div class="breadcrumb">
+                    <span onclick="showPage('home')">Home</span> / <span id="currentCat">Electronics</span>
+                </div>
+                <h1 id="productsPageTitle">All Electronics</h1>
+                <p id="productsPageSub">Discover the best deals on top electronics brands</p>
+            </div>
+        </div>
+
+        <div class="products-layout">
+            <!-- Filter Sidebar -->
+            <div class="filter-sidebar">
+                <div class="filter-head">Filters <span class="filter-clear" onclick="clearFilters()">Clear all</span></div>
+
+                <div class="filter-section">
+                    <div class="filter-section-title">Category</div>
+                    <label class="filter-check"><input type="checkbox" onchange="applyFilter(this,'cat','Phones & Tablets')"> Phones & Tablets</label>
+                    <label class="filter-check"><input type="checkbox" onchange="applyFilter(this,'cat','Laptops')"> Laptops</label>
+                    <label class="filter-check"><input type="checkbox" onchange="applyFilter(this,'cat','TVs & Audio')"> TVs & Audio</label>
+                    <label class="filter-check"><input type="checkbox" onchange="applyFilter(this,'cat','Gaming')"> Gaming</label>
+                    <label class="filter-check"><input type="checkbox" onchange="applyFilter(this,'cat','Cameras')"> Cameras</label>
+                    <label class="filter-check"><input type="checkbox" onchange="applyFilter(this,'cat','Accessories')"> Accessories</label>
+                    <label class="filter-check"><input type="checkbox" onchange="applyFilter(this,'cat','Wearables')"> Wearables</label>
+                    <label class="filter-check"><input type="checkbox" onchange="applyFilter(this,'cat','Smart Home')"> Smart Home</label>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-section-title">Brand</div>
+                    <label class="filter-check"><input type="checkbox" onchange="applyFilter(this,'brand','Apple')"> Apple</label>
+                    <label class="filter-check"><input type="checkbox" onchange="applyFilter(this,'brand','Samsung')"> Samsung</label>
+                    <label class="filter-check"><input type="checkbox" onchange="applyFilter(this,'brand','Sony')"> Sony</label>
+                    <label class="filter-check"><input type="checkbox" onchange="applyFilter(this,'brand','Dell')"> Dell</label>
+                    <label class="filter-check"><input type="checkbox" onchange="applyFilter(this,'brand','HP')"> HP</label>
+                    <label class="filter-check"><input type="checkbox" onchange="applyFilter(this,'brand','Xiaomi')"> Xiaomi</label>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-section-title">Price Range (KES)</div>
+                    <div class="price-range">
+                        <div class="price-inputs">
+                            <input type="number" id="minPrice" placeholder="Min" value="0" />
+                            <input type="number" id="maxPrice" placeholder="Max" value="500000" />
+                        </div>
+                        <button class="apply-price" onclick="applyPriceFilter()">Apply</button>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-section-title">Rating</div>
+                    <label class="filter-check"><input type="checkbox"> ★★★★★ (5 star)</label>
+                    <label class="filter-check"><input type="checkbox"> ★★★★☆ (4+ star)</label>
+                    <label class="filter-check"><input type="checkbox"> ★★★☆☆ (3+ star)</label>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-section-title">Condition</div>
+                    <label class="filter-check"><input type="checkbox"> Brand New</label>
+                    <label class="filter-check"><input type="checkbox"> Refurbished</label>
+                </div>
+            </div>
+
+            <!-- Products Area -->
+            <div class="products-area">
+                <div class="products-toolbar">
+                    <div class="toolbar-left">Showing <strong id="prodCount">0</strong> products</div>
+                    <div class="toolbar-right">
+                        <select class="sort-select" onchange="sortProducts(this.value)">
+              <option value="">Sort by: Relevance</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="newest">Newest First</option>
+              <option value="discount">Biggest Discount</option>
+            </select>
+                        <div class="view-btns">
+                            <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')">⊞</button>
+                            <button class="view-btn" id="listViewBtn" onclick="setView('list')">☰</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="productsList" class="products-grid"></div>
+                <div class="pagination" id="pagination"></div>
+            </div>
+        </div>
+    </div>
+    <!-- end page-products -->
+
+
+    <!-- ====== PAGE: PRODUCT DETAIL ====== -->
+    <div id="page-detail" class="page">
+        <div class="detail-breadcrumb-wrap">
+            <div class="breadcrumb">
+                <span onclick="showPage('home')">Home</span> /
+                <span id="detailCatBread" onclick="showPage('products')">Electronics</span> /
+                <span id="detailNameBread">Product</span>
+            </div>
+        </div>
+
+        <div class="detail-wrap">
+            <div class="detail-grid">
+                <!-- Gallery -->
+                <div class="detail-gallery">
+                    <div class="main-img" id="detailMainImg">📱</div>
+                    <div class="thumb-row" id="detailThumbs"></div>
+                </div>
+
+                <!-- Info -->
+                <div class="detail-info">
+                    <div class="detail-brand" id="detailBrand">Apple</div>
+                    <div class="detail-name" id="detailName">iPhone 15 Pro Max</div>
+                    <div class="detail-rating">
+                        <span class="stars" id="detailStars">★★★★★</span>
+                        <span id="detailRatingText">4.8 (1,284 reviews)</span>
+                        <span class="in-stock">● In Stock</span>
+                    </div>
+                    <div class="detail-price-wrap">
+                        <span class="detail-current" id="detailPrice">KES 159,999</span>
+                        <span class="detail-old" id="detailOld"></span>
+                        <div class="detail-save" id="detailSave"></div>
+                    </div>
+
+                    <div class="detail-variants">
+                        <div class="variant-label">Storage</div>
+                        <div class="variant-btns" id="storageVariants"></div>
+                    </div>
+                    <div class="detail-variants">
+                        <div class="variant-label">Color</div>
+                        <div class="variant-btns" id="colorVariants"></div>
+                    </div>
+
+                    <div class="qty-wrap">
+                        <span class="qty-label">Quantity:</span>
+                        <div class="qty-ctrl">
+                            <button class="qbtn" onclick="changeQty(-1)">−</button>
+                            <input class="qnum" id="detailQty" type="text" value="1" readonly />
+                            <button class="qbtn" onclick="changeQty(1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="detail-actions">
+                        <button class="btn-primary" onclick="addToCartFromDetail()">🛒 Add to Cart</button>
+                        <button class="btn-secondary" onclick="buyNow()">⚡ Buy Now</button>
+                    </div>
+
+                    <div class="detail-features">
+                        <div class="feature-row"><span class="fi">🚚</span> Free delivery on orders over KES 2,000</div>
+                        <div class="feature-row"><span class="fi">🔄</span> 15-day easy return policy</div>
+                        <div class="feature-row"><span class="fi">✅</span> 100% Genuine product guaranteed</div>
+                        <div class="feature-row"><span class="fi">🔧</span> 1-year official warranty included</div>
+                        <div class="feature-row"><span class="fi">💳</span> Pay on delivery available</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="detail-tabs">
+                <div class="tab-nav">
+                    <button class="tab-btn active" onclick="switchTab(this,'tab-desc')">📋 Description</button>
+                    <button class="tab-btn" onclick="switchTab(this,'tab-specs')">📊 Specifications</button>
+                    <button class="tab-btn" onclick="switchTab(this,'tab-reviews')">⭐ Reviews</button>
+                </div>
+                <div id="tab-desc" class="tab-content active"></div>
+                <div id="tab-specs" class="tab-content">
+                    <table class="spec-table" id="specTable"></table>
+                </div>
+                <div id="tab-reviews" class="tab-content"></div>
+            </div>
+        </div>
+    </div>
+    <!-- end page-detail -->
+
+
+    <!-- ====== PAGE: CART ====== -->
+    <div id="page-cart" class="page">
+        <div class="page-hero">
+            <div class="page-hero-inner">
+                <div class="breadcrumb">
+                    <span onclick="showPage('home')">Home</span> / Shopping Cart
+                </div>
+                <h1>🛒 My Shopping Cart</h1>
+                <p id="cartSubtitle">Review your items before checkout</p>
+            </div>
+        </div>
+        <div class="cart-layout">
+            <div id="cartContent"></div>
+            <div class="cart-summary" id="cartSummary"></div>
+        </div>
+    </div>
+
+
+
+    <!-- ====== PAGE: CHECKOUT ====== -->
+    <div id="page-checkout" class="page">
+        <div class="page-hero">
+            <div class="page-hero-inner">
+                <div class="breadcrumb">
+                    <span onclick="showPage('home')">Home</span> /
+                    <span onclick="showPage('cart')">Cart</span> / Checkout
+                </div>
+                <h1>🔐 Secure Checkout</h1>
+            </div>
+        </div>
+
+        <div class="checkout-steps-wrap">
+            <div class="checkout-steps">
+                <div class="step done">
+                    <div class="sn">1</div>
+                    <div>Cart</div>
+                </div>
+                <div class="step active">
+                    <div class="sn">2</div>
+                    <div>Delivery</div>
+                </div>
+                <div class="step">
+                    <div class="sn">3</div>
+                    <div>Payment</div>
+                </div>
+                <div class="step">
+                    <div class="sn">4</div>
+                    <div>Confirm</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="checkout-layout">
+            <!-- Left: Forms -->
+            <div>
+                <!-- Delivery Address -->
+                <div class="checkout-card">
+                    <h3>📍 Delivery Address</h3>
+                    <div class="form-grid">
+                        <div class="form-group"><label>First Name</label><input type="text" placeholder="John" /></div>
+                        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe" /></div>
+                        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+254 700 000 000" /></div>
+                        <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com" /></div>
+                        <div class="form-group form-full"><label>Street Address</label><input type="text" placeholder="123 Kimathi Street, CBD" /></div>
+                        <div class="form-group">
+                            <label>City</label>
+                            <select>
+                <option>Nairobi</option><option>Mombasa</option>
+                <option>Kisumu</option><option>Nakuru</option><option>Eldoret</option>
+              </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Region</label>
+                            <select>
+                <option>Nairobi County</option><option>Coast</option>
+                <option>Nyanza</option><option>Rift Valley</option><option>Central</option>
+              </select>
+                        </div>
+                        <div class="form-group form-full">
+                            <label>Delivery Notes (Optional)</label>
+                            <textarea placeholder="Landmark, building name, or any instructions..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Method -->
+                <div class="checkout-card">
+                    <h3>Delivery Method</h3>
+                    <div class="delivery-methods">
+                        <label class="pay-method selected">
+              <input type="radio" name="delivery" checked />
+              <span class="pay-method-icon"></span>
+              <div class="pay-method-info"><h4>Home Delivery</h4><p>2–3 business days • KES 200–350</p></div>
+            </label>
+                        <label class="pay-method">
+              <input type="radio" name="delivery" />
+              <span class="pay-method-ico">🏪</span>
+              <div class="pay-method-info"><h4>Pick-up Station</h4><p>Ready in 1 business day • FREE</p></div>
+            </label>
+                        <label class="pay-method">
+              <input type="radio" name="delivery" />
+              <span class="pay-method-ico">⚡</span>
+              <div class="pay-method-info"><h4>Express Delivery</h4><p>Same day delivery • KES 750</p></div>
+            </label>
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="checkout-card">
+                    <h3>💳 Payment Method</h3>
+                    <div class="payment-methods">
+                        <label class="pay-method selected">
+              <input type="radio" name="payment" checked />
+              <span class="pay-method-ico">📱</span>
+              <div class="pay-method-info"><h4>M-Pesa</h4><p>Pay via Lipa na M-Pesa</p></div>
+            </label>
+                        <label class="pay-method">
+              <input type="radio" name="payment" />
+              <span class="pay-method-ico">💳</span>
+              <div class="pay-method-info"><h4>Credit / Debit Card</h4><p>Visa, Mastercard, American Express</p></div>
+            </label>
+                        <label class="pay-method">
+              <input type="radio" name="payment" />
+              <span class="pay-method-ico">🏦</span>
+              <div class="pay-method-info"><h4>Bank Transfer</h4><p>Direct bank transfer</p></div>
+            </label>
+                        <label class="pay-method">
+              <input type="radio" name="payment" />
+              <span class="pay-method-ico">🤝</span>
+              <div class="pay-method-info"><h4>Pay on Delivery</h4><p>Cash on delivery at your door</p></div>
+            </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Order Summary -->
+            <div class="order-summary-card">
+                <div class="summary-title">Order Summary</div>
+                <div id="checkoutOrderItems"></div>
+                <div class="summary-totals">
+                    <div class="summary-row"><span>Subtotal</span><span id="coSubtotal">KES 0</span></div>
+                    <div class="summary-row"><span>Delivery</span><span class="delivery-free">KES 250</span></div>
+                    <div class="summary-row"><span>Discount</span><span class="discount-val">– KES 0</span></div>
+                    <div class="summary-row total"><span>Total</span><span id="coTotal">KES 0</span></div>
+                </div>
+                <button class="place-order-btn" onclick="placeOrder()">🔒 Place Order Securely</button>
+                <div class="ssl-note">🔐 256-bit SSL encrypted checkout</div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- ====== PAGE: ORDER CONFIRMATION ====== -->
+    <div id="page-confirm" class="page">
+        <div class="page-hero">
+            <div class="page-hero-inner">
+                <h1>Order Confirmed!</h1>
+            </div>
+        </div>
+        <div class="confirm-wrap">
+            <div class="confirm-icon">🎉</div>
+            <h1>Thank You for Your Order!</h1>
+            <p>Your order has been placed successfully. You will receive an SMS and email confirmation shortly. Our team is already processing your order!</p>
+            <div class="order-num">
+                <span>Order Number</span>
+                <h2 id="orderNumber">#JM-2025-00000</h2>
+            </div>
+            <div class="tracking-steps">
+                <div class="track-step done">
+                    <div class="track-icon">✅</div>
+                    <div class="track-label">Order<br>Placed</div>
+                </div>
+                <div class="track-step active">
+                    <div class="track-icon">📦</div>
+                    <div class="track-label">Processing</div>
+                </div>
+                <div class="track-step">
+                    <div class="track-icon">🚚</div>
+                    <div class="track-label">Shipped</div>
+                </div>
+                <div class="track-step">
+                    <div class="track-icon">🏠</div>
+                    <div class="track-label">Out for<br>Delivery</div>
+                </div>
+                <div class="track-step">
+                    <div class="track-icon">🎁</div>
+                    <div class="track-label">Delivered</div>
+                </div>
+            </div>
+            <p class="est-delivery">Estimated delivery: <strong>2–3 business days</strong></p>
+            <div class="confirm-actions">
+                <button class="btn-outline" onclick="showPage('products')">Continue Shopping</button>
+                <button class="btn-primary" onclick="alert('Order tracking page coming soon!')">Track Order 📍</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div>
+                <div class="f-logo">Jumia</div>
+                <div class="f-desc">Africa's leading online marketplace for electronics. Shop with confidence — genuine products, fast delivery, and easy returns across Kenya and beyond.</div>
+                <div class="f-socials">
+                    <div class="fsoc">📘</div>
+                    <div class="fsoc">🐦</div>
+                    <div class="fsoc">📸</div>
+                    <div class="fsoc">▶️</div>
+                </div>
+            </div>
+            <div>
+                <div class="f-head">Quick Links</div>
+                <ul class="f-links">
+                    <li><a onclick="showPage('home')">Home</a></li>
+                    <li><a onclick="showPage('products')">All Products</a></li>
+                    <li><a onclick="showPage('cart')">My Cart</a></li>
+                    <li><a onclick="filterProducts('Phones & Tablets')">Phones</a></li>
+                    <li><a onclick="filterProducts('Laptops')">Laptops</a></li>
+                    <li><a onclick="filterProducts('Gaming')">Gaming</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="f-head">Help</div>
+                <ul class="f-links">
+                    <li><a>Track My Order</a></li>
+                    <li><a>Return Policy</a></li>
+                    <li><a>Warranty Info</a></li>
+                    <li><a>Contact Us</a></li>
+                    <li><a>FAQs</a></li>
+                    <li><a>Sell on Jumia</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="f-head">Contact</div>
+                <ul class="f-links">
+                    <li><a>📞 +254 800 723 253</a></li>
+                    <li><a>📧 help@jumia.co.ke</a></li>
+                    <li><a>🕗 Mon–Sat: 8am–8pm</a></li>
+                    <li><a>📍 Nairobi, Kenya</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom-wrap">
+            <div class="footer-bottom">
+                <span>© 2025 Jumia Electronics Clone. All rights reserved.</span>
+                <div class="payment-badges">
+                    <div class="pbadge">M-Pesa</div>
+                    <div class="pbadge">Visa</div>
+                    <div class="pbadge">Mastercard</div>
+                    <div class="pbadge">PayPal</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast">🛒 Item added to cart!</div>
+
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
